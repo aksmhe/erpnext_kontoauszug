@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "aktiv",
+  "uhrzeit",
+  "verzeichnis",
+  "unterordner_durchsuchen",
+  "column_break_1",
+  "standard_bankkonto",
+  "buchungen_ab",
+  "nur_gebuchte",
+  "benachrichtigung_an",
+  "section_ablage",
+  "dateien_verschieben",
+  "ordner_verarbeitet",
+  "ordner_fehler",
+  "section_status",
+  "letzter_lauf",
+  "letzter_automatischer_lauf",
+  "letztes_ergebnis"
+ ],
+ "fields": [
+  {
+   "fieldname": "aktiv",
+   "fieldtype": "Check",
+   "label": "Automatischer Import aktiv",
+   "default": "0",
+   "description": "Wenn aktiv, sucht ERPNext jeden Tag ab der eingestellten Uhrzeit nach neuen Kontoauszügen und liest sie ein."
+  },
+  {
+   "fieldname": "uhrzeit",
+   "fieldtype": "Time",
+   "label": "Uhrzeit (täglich)",
+   "default": "20:00:00",
+   "description": "Ab dieser Uhrzeit läuft der Import einmal pro Tag (geprüft wird alle 15 Minuten)."
+  },
+  {
+   "fieldname": "verzeichnis",
+   "fieldtype": "Data",
+   "label": "Kontoauszug-Ordner",
+   "default": "/mnt/kontoauszuege",
+   "length": 500,
+   "description": "Absoluter Pfad, wie ERPNext ihn sieht (im Container). Jederzeit änderbar."
+  },
+  {
+   "fieldname": "unterordner_durchsuchen",
+   "fieldtype": "Check",
+   "label": "Unterordner durchsuchen",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "standard_bankkonto",
+   "fieldtype": "Link",
+   "label": "Bankkonto für Dateien ohne IBAN",
+   "options": "Bank Account",
+   "description": "Nur für CSV-Dateien, in denen das eigene Konto nicht steht. Sonst wird das Bankkonto über die IBAN im Auszug gefunden."
+  },
+  {
+   "fieldname": "buchungen_ab",
+   "fieldtype": "Date",
+   "label": "Buchungen ab",
+   "description": "Ältere Buchungen werden übersprungen (z. B. Tag der Eröffnungsbilanz)."
+  },
+  {
+   "fieldname": "nur_gebuchte",
+   "fieldtype": "Check",
+   "label": "Nur gebuchte Umsätze",
+   "default": "1",
+   "description": "Vorgemerkte Umsätze überspringen. Sie kommen mit einem späteren Auszug als gebuchte Umsätze."
+  },
+  {
+   "fieldname": "benachrichtigung_an",
+   "fieldtype": "Data",
+   "label": "E-Mail-Benachrichtigung an",
+   "description": "Optional, mehrere mit Komma. Mail nur, wenn es neue Buchungen oder Fehler gab."
+  },
+  {
+   "fieldname": "section_ablage",
+   "fieldtype": "Section Break",
+   "label": "Ablage der Dateien"
+  },
+  {
+   "fieldname": "dateien_verschieben",
+   "fieldtype": "Check",
+   "label": "Eingelesene Dateien verschieben",
+   "default": "1",
+   "description": "Braucht Schreibrecht auf den Ordner. Ohne Verschieben erkennt ERPNext eingelesene Dateien über die Prüfsumme."
+  },
+  {
+   "fieldname": "ordner_verarbeitet",
+   "fieldtype": "Data",
+   "label": "Unterordner für eingelesene Dateien",
+   "default": "verarbeitet",
+   "description": "Darin je Jahr ein Ordner, z. B. verarbeitet/2026.",
+   "depends_on": "dateien_verschieben"
+  },
+  {
+   "fieldname": "ordner_fehler",
+   "fieldtype": "Data",
+   "label": "Unterordner für unlesbare Dateien",
+   "default": "fehler",
+   "depends_on": "dateien_verschieben"
+  },
+  {
+   "fieldname": "section_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "letzter_lauf",
+   "fieldtype": "Datetime",
+   "label": "Letzter Lauf",
+   "read_only": 1
+  },
+  {
+   "fieldname": "letzter_automatischer_lauf",
+   "fieldtype": "Datetime",
+   "label": "Letzter automatischer Lauf",
+   "read_only": 1
+  },
+  {
+   "fieldname": "letztes_ergebnis",
+   "fieldtype": "Long Text",
+   "label": "Letztes Ergebnis",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-04 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kontoauszug Import",
+ "name": "Kontoauszug Import Einstellungen",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

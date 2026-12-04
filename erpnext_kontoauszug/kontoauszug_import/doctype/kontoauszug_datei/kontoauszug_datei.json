@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "datei",
+  "status",
+  "format",
+  "bankkonto",
+  "column_break_1",
+  "zeitpunkt",
+  "ausloeser",
+  "anzahl_neu",
+  "anzahl_doppelt",
+  "section_details",
+  "ablage",
+  "sha256",
+  "meldung"
+ ],
+ "fields": [
+  {
+   "fieldname": "datei",
+   "fieldtype": "Data",
+   "label": "Datei",
+   "length": 600,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Importiert\nKeine neuen Buchungen\nFehler",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "format",
+   "fieldtype": "Data",
+   "label": "Format",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bankkonto",
+   "fieldtype": "Link",
+   "label": "Bankkonto",
+   "options": "Bank Account",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zeitpunkt",
+   "fieldtype": "Datetime",
+   "label": "Zeitpunkt",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ausloeser",
+   "fieldtype": "Select",
+   "label": "Ausgelöst durch",
+   "options": "Zeitplan\nManuell",
+   "read_only": 1
+  },
+  {
+   "fieldname": "anzahl_neu",
+   "fieldtype": "Int",
+   "label": "Neue Buchungen",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "anzahl_doppelt",
+   "fieldtype": "Int",
+   "label": "Schon vorhanden",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "ablage",
+   "fieldtype": "Data",
+   "label": "Abgelegt unter",
+   "length": 600,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "Prüfsumme (SHA-256)",
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "meldung",
+   "fieldtype": "Long Text",
+   "label": "Meldungen",
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-04 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kontoauszug Import",
+ "name": "Kontoauszug Datei",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "delete": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager",
+   "delete": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "zeitpunkt",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "title_field": "datei",
+ "show_title_field_in_link": 0,
+ "in_create": 1
+}
