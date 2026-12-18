@@ -9,7 +9,9 @@ Ablauf (täglich zur eingestellten Uhrzeit oder über „Jetzt einlesen“):
 4. Erledigte Dateien nach „verarbeitet/<Jahr>“ verschieben, unlesbare nach „fehler“.
 """
 
+import fnmatch
 import hashlib
+import re
 import shutil
 from collections import Counter
 from datetime import datetime
@@ -54,9 +56,15 @@ def _unterordner(einst):
 	return (einst.ordner_verarbeitet or "verarbeitet").strip("/"), (einst.ordner_fehler or "fehler").strip("/")
 
 
+def _muster(einst):
+	"""Dateimuster aus den Einstellungen, z. B. „*_erpnext.csv, *.xml“ (leer = alle)."""
+	return [m.strip().lower() for m in re.split(r"[,;\n]", einst.get("dateimuster") or "") if m.strip()]
+
+
 def _dateien(einst, ordner):
 	ausschluss = {u.split("/")[0] for u in _unterordner(einst)}
 	kandidaten = ordner.rglob("*") if einst.unterordner_durchsuchen else ordner.iterdir()
+	muster = _muster(einst)
 	dateien = []
 	for pfad in kandidaten:
 		rel = pfad.relative_to(ordner)
@@ -65,6 +73,7 @@ def _dateien(einst, ordner):
 			and pfad.suffix.lower() in ENDUNGEN
 			and not any(t.startswith(".") for t in rel.parts)
 			and rel.parts[0] not in ausschluss
+			and (not muster or any(fnmatch.fnmatch(pfad.name.lower(), m) for m in muster))
 		):
 			dateien.append(pfad)
 	return sorted(dateien)

@@ -21,6 +21,10 @@ Sucht **jeden Abend** automatisch in einem Ordner nach neuen Kontoauszügen und 
    Gibt es zu einer IBAN kein Bankkonto in ERPNext, bleibt die Datei liegen und wird am nächsten Abend erneut versucht.
 7. **Protokoll:** Jede Datei steht in der Liste **Kontoauszug Datei** (Status, Anzahl neu/vorhanden, Meldungen). Optional kommt eine **E-Mail**, wenn es neue Buchungen oder Fehler gab.
 
+**Direkt aus dem Archiv lesen:** Ordner auf den Archivordner setzen (z. B. `Kontoauszüge` mit Jahresordnern), „Unterordner durchsuchen“ an, Namensmuster setzen (z. B. `*_erpnext.csv`) und „Eingelesene Dateien verschieben“ aus. Dann bleibt die Ablage unverändert; schon eingelesene Dateien und Umsätze werden über Prüfsumme und Umsatz-ID erkannt.
+
+**CSV mit Einzahlung/Auszahlung:** Neben *Betrag* und *Soll/Haben* werden auch die Spalten *Einzahlung* und *Auszahlung* (Format der ERPNext-Vorlage „Bank Transaction“) gelesen, *Referenznummer* als Referenz. Steht in der Datei keine IBAN, „Bankkonto für Dateien ohne IBAN“ setzen.
+
 **Vorgemerkte Umsätze** werden standardmäßig übersprungen. Sie kommen mit einem späteren Auszug als gebuchte Umsätze.
 
 > ⚠️ **Pro Konto nur ein Format in den Ordner legen** (zum Beispiel immer CAMT.053). CAMT, MT940 und CSV beschreiben denselben Umsatz unterschiedlich und bekommen daher verschiedene IDs.
@@ -38,6 +42,7 @@ Sucht **jeden Abend** automatisch in einem Ordner nach neuen Kontoauszügen und 
 | Uhrzeit (täglich) | Ab wann der Import am Abend läuft, Standard 20:00. |
 | Kontoauszug-Ordner | Absoluter Pfad, **wie ERPNext ihn sieht** (im Container), z. B. `/mnt/kontoauszuege`. Jederzeit änderbar. |
 | Unterordner durchsuchen | Auch Unterordner lesen (außer `verarbeitet` und `fehler`). |
+| Nur Dateien mit diesem Namensmuster | Optional, z. B. `*_erpnext.csv` oder `*.xml` (mehrere mit Komma). Leer = alle Kontoauszug-Dateien. So kann die App direkt aus einem Archivordner lesen, in dem auch PDFs, ZIPs oder Original-Exporte liegen. |
 | Bankkonto für Dateien ohne IBAN | Nur für CSV-Dateien, in denen das eigene Konto nicht steht. |
 | Buchungen ab | Ältere Umsätze überspringen, z. B. vor der Eröffnungsbilanz. |
 | Nur gebuchte Umsätze | Vorgemerkte Umsätze überspringen (empfohlen). |
